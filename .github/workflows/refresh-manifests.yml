@@ -7,7 +7,7 @@ on:
 
 jobs:
   refresh-and-upload-manifests:
-    runs-on: buildjet-4vcpu-ubuntu-2204
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
@@ -40,7 +40,7 @@ jobs:
       fail-fast: false
       matrix:
         package: [fuel, fuel-testnet, fuel-mainnet, fuel-ignition, fuel-nightly]
-        os: [buildjet-4vcpu-ubuntu-2204, macos-latest-large, macos-latest-xlarge]
+        os: [ubuntu-24.04, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

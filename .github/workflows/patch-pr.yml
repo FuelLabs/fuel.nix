@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   refresh-and-commit:
-    runs-on: buildjet-4vcpu-ubuntu-2204
+    runs-on: ubuntu-24.04
     if: github.ref != 'refs/heads/master'
     permissions:
       # Give the default GITHUB_TOKEN write permission to commit and push the
