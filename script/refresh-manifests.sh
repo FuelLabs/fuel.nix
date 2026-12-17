@@ -314,7 +314,8 @@ refresh pkg_forc_fmt
 refresh pkg_forc_lsp
 refresh pkg_forc_tx
 refresh pkg_forc_migrate
-refresh pkg_forc_publish
+# forc-publish was removed from FuelLabs/sway in PR #7765 (2026-12-07).
+# refresh pkg_forc_publish
 refresh pkg_forc_wallet
 refresh pkg_fuel_core
 refresh pkg_fuel_core_client

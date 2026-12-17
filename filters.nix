@@ -16,7 +16,8 @@ with pkgs.lib; [
   (m: m.pname != "forc-tx" || versionAtLeast m.version "0.33.1")
   (m: m.pname != "forc-wallet" || versionAtLeast m.version "0.1.0")
   (m: m.pname != "forc-migrate" || versionAtLeast m.version "0.69.1")
-  (m: m.pname != "forc-publish" || versionAtLeast m.version "0.69.1")
+  # forc-publish was removed from sway in FuelLabs/sway#7765 (2026-12-07), before v0.73.0.
+  (m: m.pname != "forc-publish" || (versionAtLeast m.version "0.69.1" && versionOlder m.version "0.73.0" && m.date < "2026-12-08"))
   # forc-node disabled pending resolution of #196 and #209.
   (m: m.pname != "forc-node")
   (m: m.pname != "fuel-core" || versionAtLeast m.version "0.9.0")
