@@ -130,7 +130,7 @@ jobs:
       ]
     runs-on: ubuntu-latest
     steps:
-      - uses: ravsamhq/notify-slack-action@v1
+      - uses: ravsamhq/notify-slack-action@v2
         with:
           status: "failure"
           token: ${{ secrets.GITHUB_TOKEN }}
