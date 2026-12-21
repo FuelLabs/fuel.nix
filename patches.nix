@@ -499,4 +499,26 @@ in [
       };
     };
   }
+
+  # `sway` (v0.71.0) and `forc` (#234) updated `fuel-core`/`fuel-vm`/`fuels-rs`
+  # dependencies that require Rust 1.93.
+  {
+    condition = m: m.date >= "2026-04-01";
+    patch = m: {
+      rust = pkgs.rust-bin.stable."1.93.0".default.override {
+        targets = ["wasm32-unknown-unknown"];
+      };
+    };
+  }
+
+  # `fuel-core` bumped its toolchain to Rust 1.95 in `93a5400ecee3f3...` (2026-11-06),
+  # and `sway` bumped to Rust 1.95 in `080135433370bb...` (v0.73.1, 2026-12-15).
+  {
+    condition = m: m.date >= "2026-11-06";
+    patch = m: {
+      rust = pkgs.rust-bin.stable."1.95.0".default.override {
+        targets = ["wasm32-unknown-unknown"];
+      };
+    };
+  }
 ]
